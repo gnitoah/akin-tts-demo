@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta name="generator" content="Hugo 0.88.1" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/github.min.css">
+	<link rel="stylesheet" href="css/custom.css">
+	<link rel="stylesheet" href="css/normalize.css">
+	<title>Akin-TTS</title>
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+
+<body data-new-gr-c-s-check-loaded="14.1091.0" data-gr-ext-installed="">
+
+<header role="banner"> </header>
+
+<main role="main">
+
+<div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+	<h2 style="text-align: center; font-size: 30px;">Akin-TTS</h2>
+	<h2 style="text-align: center; font-size: 20px;">Speak Like a Human: Zero-Shot Text-to-Speech via Articulatory Kinematic Representations</h2>
+	<br>
+	<p style="text-align: center;">
+		<a href="https://github.com/gnitoah/akin-tts">Code</a> |
+		<a href="https://drive.google.com/drive/folders/13VMzIi10BRHFfIFeWMJI13onxx-_xy-2?usp=sharing">Checkpoints</a>
+	</p>
+	<br>
+	<p> <b>Abstract:</b>
+		The performance of zero-shot text-to-speech (TTS) is largely determined by intermediate representations to bridge text and speech. Existing paradigms, including prosodic, semantic, and neural codec representations, struggle to balance information sufficiency and representation compactness. Consequently, most zero-shot TTS models have to rely on large-scale data and computationally intensive architectures to achieve high speaker similarity. In this work, we introduce Akin-TTS, a zero-shot TTS framework built on articulatory kinematic representations that are explicitly grounded in human speech production. Our key insight is that articulatory kinematics provide a physically interpretable, sufficiently expressive, and compactly organized intermediate space for zero-shot TTS.
+		To realize this idea, we first develop an articulatory representation model that establishes the kinematic space by jointly learning acoustic-to-articulatory encoding and articulatory-to-acoustic decoding. This model disentangles speech into dynamic articulatory trajectories and static speaker anatomy, ensuring a robust factorization of pronunciation and timbre. Then, we propose a text-to-trajectory prediction module that maps input text into articulatory dynamics. This module employs a dual conditioning scheme to transfer speaker-specific pronunciation characteristics from reference speech.
+		Experiments on English and Mandarin benchmarks show that Akin-TTS achieves substantially higher speaker similarity compared to open-source models of comparable scale, and approaches the performance of large-scale models while using less data in training and being faster in inference. The source code is released at <a href="https://github.com/gnitoah/akin-tts">https://github.com/gnitoah/akin-tts</a>.
+	</p>
+
+	<p> <b>Contents</b> <ul>
+		<li><a href="#model-overview">Model Overview</a></li>
+		<li><a href="#zero-shot">Zero-Shot TTS Comparison</a></li>
+		<li><a href="#interpretability">Demonstration of Interpretability</a></li>
+	</ul> </p>
+</div>
+
+<div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+	<h2 id="model-overview" style="text-align: center;">Model Overview</h2>
+	<p style="text-align: center;">
+		<img src="pics/overview.png" height="450" width="900">
+	</p>
+	<p style="text-align: center;">
+		<b>Fig. 1.</b> Schematic overview of Akin-TTS.
+	</p>
+</div>
+
+<div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+	<h2 id="zero-shot" style="text-align: center;">Zero-Shot TTS Comparison</h2>
+	<p>Samples are from Seed-TTS <i>test-en</i> and <i>test-zh</i>.</p>
+
+    <div class="table-responsive pt-3"> <table class="table table-hover pt-2">
+		<thead> <tr>
+			<th style="vertical-align: middle; text-align: center">Reference</th>
+			<th style="vertical-align: middle; text-align: center; min-width: 300px;">Text</th>
+			<th style="vertical-align: middle; text-align: center">Ground-Truth</th>
+			<th style="vertical-align: middle; text-align: center">Akin-TTS (245h LibriTTS)</th>
+			<th style="vertical-align: middle; text-align: center">StyleTTS 2</th>
+			<th style="vertical-align: middle; text-align: center">HierSpeech++</th>
+			<th style="vertical-align: middle; text-align: center">CosyVoice 3</th>
+			<th style="vertical-align: middle; text-align: center">ZipVoice</th>
+		</tr> </thead>
+
+		<tbody> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">The area is famous for its plentiful peach blossoms and natural scenery.</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/StyleTTS2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/HierSpeech++.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_21059484-common_voice_en_21059406/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">Many reviewers complained of painful and frustrating physiological symptoms when playing the Virtual Boy.</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/StyleTTS2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/HierSpeech++.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_23606989-common_voice_en_23606990/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">It is so named because it was designed and implemented at Dartmouth College.</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/StyleTTS2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/HierSpeech++.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_24504889-common_voice_en_24504894/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">The wooden shrine is generously proportioned for the three images it houses.</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/StyleTTS2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/HierSpeech++.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_30735432-common_voice_en_30735433/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">There is no universal definition of intelligence, but everyone agrees that the ability of learning belongs to it.</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/StyleTTS2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/HierSpeech++.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-en_common_voice_en_86172-common_voice_en_86171/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> </tbody>
+	</table> </div>
+
+	<div class="table-responsive pt-3"> <table class="table table-hover pt-2">
+		<thead> <tr>
+			<th style="vertical-align: middle; text-align: center">Reference</th>
+			<th style="vertical-align: middle; text-align: center; min-width: 300px;">Text</th>
+			<th style="vertical-align: middle; text-align: center">Ground-Truth</th>
+			<th style="vertical-align: middle; text-align: center">Akin-TTS (620h Emilia)</th>
+			<th style="vertical-align: middle; text-align: center">XTTS</th>
+			<th style="vertical-align: middle; text-align: center">Spark-TTS</th>
+			<th style="vertical-align: middle; text-align: center">CosyVoice 3</th>
+			<th style="vertical-align: middle; text-align: center">ZipVoice</th>
+		</tr> </thead>
+
+		<tbody> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">也只有到过村口的小动物，才知道村口有一家大熊拉面馆。</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/XTTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/Spark-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00004531-00000037/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">小丁要根据现有微信截图，要回奖金的概率。</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/XTTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/Spark-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00005542-00000030/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/ref.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: left;">这里每年都要办好几场展销会，价格非常便宜。</td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/wavs.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/Akin-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/XTTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/Spark-TTS.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/CosyVoice3.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/zero_shot/seed-zh_00107970-00000539/ZipVoice.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+		</tr> </tbody>
+	</table> </div>
+</div>
+
+<div class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
+	<h2 id="interpretability" style="text-align: center;">Demonstration of Interpretability</h2>
+	<p>We investigate the physical significance of the extracted articulatory trajectories by comparing variant pronunciation of the same word. Solid lines denote the variant, and dashed lines denote the standard pronunciation.</p>
+
+	<div class="table-responsive pt-3"> <table class="table table-hover pt-2">
+		<thead> <tr>
+			<th style="vertical-align: middle; text-align: center">Standard Pronunciation</th>
+			<th style="vertical-align: middle; text-align: center">Variant Pronunciation</th>
+			<th style="vertical-align: middle; text-align: center">Extracted Trajectories</th>
+		</tr> </thead>
+
+		<tbody> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/visualization/speech.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/visualization/speech1.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <img src="pics/speech1.png" height="200" width="400"> </td>
+		</tr> <tr>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/visualization/speech.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <audio controls="controls" style="width: 200px;"><source src="audios/visualization/speech2.wav" autoplay/>Your browser does not support the audio element.</audio> </td>
+			<td style="vertical-align: middle; text-align: center;"> <img src="pics/speech2.png" height="200" width="400"> </td>
+		</tr> </tbody>
+	</table> </div>
+</div>
+
+</main>
+</body>
+
+</html>
